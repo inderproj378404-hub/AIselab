@@ -1,0 +1,30 @@
+{
+  "name": "OWASP LLM & MCP n8n Security Lab",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "workspace",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+  "forwardPorts":,
+  "portsAttributes": {
+    "5678": {
+      "label": "n8n Workflow UI",
+      "onAutoForward": "openBrowser"
+    },
+    "11434": {
+      "label": "Ollama API",
+      "onAutoForward": "silent"
+    },
+    "6333": {
+      "label": "Qdrant Vector DB",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "pip install --quiet requests qdrant-client && until curl -sf http://ollama:11434/api/tags >/dev/null; do sleep 2; done && curl -s http://ollama:11434/api/pull -d '{\"name\":\"qwen2.5:1.5b\"}' && curl -s http://ollama:11434/api/pull -d '{\"name\":\"nomic-embed-text\"}'",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "redhat.vscode-yaml"
+      ]
+    }
+  }
+}
